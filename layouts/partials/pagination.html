@@ -31,5 +31,38 @@
         aria-label="下一页"{{ if not $pag.Next }} aria-disabled="true"{{ end }}>
         <span class="pagination-nav-label">下一页</span>{{ partial "helper/icon" "chevron-right" }}
     </a>
+
+    {{- $firstURL := (index $pag.Pagers 0).URL -}}
+    {{- $secondURL := (index $pag.Pagers 1).URL -}}
+    <form class="pagination-jump" novalidate data-first-url="{{ $firstURL }}" data-second-url="{{ $secondURL }}" data-total-pages="{{ $pag.TotalPages }}">
+        <label class="pagination-jump-label" for="pagination-jump-input">跳到</label>
+        <input class="pagination-jump-input" id="pagination-jump-input" type="number" inputmode="numeric" min="1" max="{{ $pag.TotalPages }}" step="1" placeholder="页号" aria-label="输入页号，1 到 {{ $pag.TotalPages }}">
+        <span class="pagination-jump-label">页</span>
+        <button class="pagination-jump-button" type="submit">跳转</button>
+    </form>
+    <script>
+    (function () {
+        var form = document.currentScript.previousElementSibling;
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var input = form.querySelector('.pagination-jump-input');
+            var total = parseInt(form.getAttribute('data-total-pages'), 10);
+            var page = parseInt(input.value, 10);
+            if (isNaN(page)) {
+                input.focus();
+                return;
+            }
+            if (page < 1) page = 1;
+            if (page > total) page = total;
+            input.value = page;
+            if (page === 1) {
+                window.location.href = form.getAttribute('data-first-url');
+                return;
+            }
+            var second = form.getAttribute('data-second-url');
+            window.location.href = second.replace(/\/page\/2(\/|$)/, '/page/' + page + '$1');
+        });
+    })();
+    </script>
 </nav>
 {{- end -}}
