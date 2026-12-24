@@ -10,7 +10,7 @@
 
 ## 职责边界
 
-| 本仓库所有 | joyanhui/note 所有 |
+| 本仓库所有 | joyanhui/dev.leiyanhui.com-source 所有 |
 |---|---|
 | config/ (Hugo 配置) | content/ (Markdown 文章) |
 | layouts/ (Hugo 模板) | |
@@ -18,7 +18,7 @@
 | go.mod / go.sum (Go 模块) | |
 | .github/workflows/ (CI 部署) | |
 
-注意：构建时 CI 会从 `joyanhui/note` 拉取 `content/`，与本仓库的 config/layouts/assets 合并构建。
+注意：构建时 CI 会从 `joyanhui/dev.leiyanhui.com-source` 拉取 `content/`，与本仓库的 config/layouts/assets 合并构建。
 
 ## 技术栈
 
@@ -61,9 +61,9 @@ Hugo + [hugo-theme-stack v3](https://github.com/CaiJimmy/hugo-theme-stack) (Go m
 
 ### CI 流程
 
-1. `joyanhui/note` 收到 push，通过 `trigger-page-build.yml` 向本仓库发送 `repository_dispatch`
+1. `joyanhui/dev.leiyanhui.com-source` 收到 push，通过 `trigger-page-build.yml` 向本仓库发送 `repository_dispatch`
 2. 本仓库 CI 启动：
-   - checkout `joyanhui/note` → 只取 `dev.leiyanhui.com/content/`
+   - checkout `joyanhui/dev.leiyanhui.com-source` → 只取 `content/`
    - checkout 本仓库 → 获取 config/layouts/assets/go.mod
    - 合并 content/ 到本仓库，执行 `hugo --minify --gc`
    - 将 `public/` 强制推送到 `gh-pages` 分支
@@ -75,9 +75,9 @@ Hugo + [hugo-theme-stack v3](https://github.com/CaiJimmy/hugo-theme-stack) (Go m
 
 ## 内容相关注意事项
 
-虽然 content/ 由 note 仓库管理，但以下操作需要两边配合：
+虽然 content/ 由 source 仓库管理，但以下操作需要两边配合：
 
-- 新增分类：需在 note 仓库 `content/` 下创建分类目录，**同时修改本仓库** `config/_default/params.toml` 的 `mainSections` 配置
+- 新增分类：需在 source 仓库 `content/` 下创建分类目录，**同时修改本仓库** `config/_default/params.toml` 的 `mainSections` 配置
 - 新增特殊页面（搜索/归档/友链）：需在本仓库 `layouts/` 中添加对应模板
 - 头像/网站图标：在本仓库 `assets/` 中替换
 
